@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1f5f9;
+  --foreground: #0f172a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-primary);
+  --font-serif: var(--font-secondary);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary), "Segoe UI", "Noto Sans", Arial, sans-serif;
+  line-height: 1.5;
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-secondary), Georgia, "Times New Roman", serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* .warli-theme {
+  background-color: #f5f0e6;
+  color: #1c1c1c;
+}
+
+.warli-theme .bg-white,
+.warli-theme .bg-slate-50 {
+  background-color: #ffffff !important;
+}
+
+.warli-theme .bg-slate-100 {
+  background-color: #f5f0e6 !important;
+}
+
+.warli-theme .bg-slate-200 {
+  background-color: #ede4d8 !important;
+}
+
+.warli-theme .bg-slate-900 {
+  background-color: #1c1c1c !important;
+}
+
+.warli-theme .bg-slate-950\/50 {
+  background-color: #111111 !important;
+}
+
+.warli-theme .text-slate-900,
+.warli-theme .text-slate-800,
+.warli-theme .text-slate-700 {
+  color: #1c1c1c !important;
+}
+
+.warli-theme .text-slate-600,
+.warli-theme .text-slate-500 {
+  color: #3b3b3b !important;
+}
+
+.warli-theme .text-slate-400,
+.warli-theme .text-slate-300,
+.warli-theme .text-slate-200 {
+  color: #f5f0e6 !important;
+}
+
+.warli-theme .border-slate-200,
+.warli-theme .border-slate-300 {
+  border-color: #1c1c1c33 !important;
+}
+
+.warli-theme .border-slate-700,
+.warli-theme .border-slate-700\/80,
+.warli-theme .ring-slate-200,
+.warli-theme .ring-slate-500\/70 {
+  border-color: #1c1c1c66 !important;
+}
+
+.warli-theme [class*="bg-green-"],
+.warli-theme [class*="from-green-"],
+.warli-theme [class*="to-emerald-"] {
+  background-color: #8c3b2f !important;
+}
+
+.warli-theme [class*="from-green-"] {
+  --tw-gradient-from: #8c3b2f var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(140 59 47 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(
+    --tw-gradient-via-stops,
+    var(--tw-gradient-from),
+    var(--tw-gradient-to)
+  ) !important;
+}
+
+.warli-theme [class*="to-emerald-"] {
+  --tw-gradient-to: #1c1c1c var(--tw-gradient-to-position) !important;
+}
+
+.warli-theme [class*="bg-black/"] {
+  background-color: #1c1c1c99 !important;
+}
+
+.warli-theme [class*="text-green-"] {
+  color: #8c3b2f !important;
+}
+
+.warli-theme [class*="border-green-"] {
+  border-color: #8c3b2f !important;
+}
+
+.warli-theme [class*="ring-green-"] {
+  --tw-ring-color: #8c3b2f !important;
+}
+
+.warli-theme [class*="focus:border-green-"],
+.warli-theme [class*="hover:border-green-"] {
+  border-color: #8c3b2f !important;
+}
+
+.warli-theme [class*="focus:ring-green-"] {
+  --tw-ring-color: #8c3b2f !important;
+}
+
+.warli-theme [class*="hover:text-green-"] {
+  color: #8c3b2f !important;
+}
+
+.warli-theme [class*="hover:bg-green-"] {
+  background-color: #1c1c1c !important;
+  color: #f5f0e6 !important;
+}
+
+.warli-theme .bg-blue-100,
+.warli-theme .bg-amber-100,
+.warli-theme .bg-green-100 {
+  background-color: #8c3b2f22 !important;
+}
+
+.warli-theme .text-blue-700,
+.warli-theme .text-amber-700,
+.warli-theme .text-green-700,
+.warli-theme .text-green-600,
+.warli-theme .text-green-400,
+.warli-theme .text-green-300 {
+  color: #8c3b2f !important;
+}
+
+.warli-theme .text-white {
+  color: #ffffff !important;
+} */

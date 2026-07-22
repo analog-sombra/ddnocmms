@@ -1,75 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { Carousel, Dropdown, Select } from "antd";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import type { CarouselRef } from "antd/es/carousel";
-import type { MenuProps } from "antd";
+import { useEffect, useState } from "react";
+
+const accentColor = "#059669"; // Vibrant green for public engagement
 
 const navItems = [
   "Home",
-  "About Us",
-  "Acts and Rules",
-  "Information",
-  "E-Governance",
-  "E-Citizen",
+  "BRAP",
+  "EODB",
+  "Forms & Notifications",
+  "Public Notices/Circulars",
+  "Industry User Manual",
+  "Events",
   "Contact Us",
+  "FAQ",
 ];
 
-const FooterItems = [
-  "Home",
-  "About Us",
-  "Acts and Rules",
-  "Information",
-  "E-Governance",
-  "E-Citizen",
-  "Contact Us",
-  "Complaints",
+
+const complaintCategories = [
+  { name: "Air Pollution", icon: "☁️", count: 234 },
+  { name: "Water Pollution", icon: "🌊", count: 156 },
+  { name: "Noise Pollution", icon: "🔊", count: 89 },
+  { name: "Waste Management", icon: "🗑️", count: 145 },
 ];
 
-const navDropdownMenus: Record<string, MenuProps["items"]> = {
-  "Acts and Rules": [
-    { key: "acts-epa", label: <a href="#">EPA Act</a> },
-    { key: "acts-water", label: <a href="#">Water Act</a> },
-    { key: "acts-air", label: <a href="#">Air Act</a> },
-    {
-      key: "acts-other",
-      label: <a href="#">All other rules & amendments</a>,
-    },
-  ],
-  Information: [
-    { key: "info-categorisation", label: <a href="#">Categorisation</a> },
-    { key: "info-checklist", label: <a href="#">Checklist</a> },
-    {
-      key: "info-fee",
-      label: <a href="#fee-calculator">Consent Fee Structure/Calculator</a>,
-    },
-    {
-      key: "info-circulars",
-      label: <a href="#official-updates">Circulars/Public Notices</a>,
-    },
-  ],
-  "E-Governance": [
-    {
-      key: "egov-daman",
-      label: <a href="#">Daman Single Window Portal</a>,
-    },
-    {
-      key: "egov-ocmms",
-      label: <a href="#">OCMMS/UCAMS Portal</a>,
-    },
-  ],
-  "E-Citizen": [
-    { key: "ecitizen-rti", label: <a href="#">RTI Act</a> },
-    { key: "ecitizen-eseva", label: <a href="#">E-Seva</a> },
-    {
-      key: "ecitizen-grievance",
-      label: <Link href="/demo2/complaints">Public Grievances</Link>,
-    },
-  ],
-};
 
 const sliderImages = [
   "/slider/01.png",
@@ -79,74 +35,41 @@ const sliderImages = [
   "/slider/05.png",
 ];
 
-const supporterLogos = [
-  {
-    src: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 1",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 3",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 4",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 5",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 6",
-  },
-];
 
 const galleryImages = [
   {
     id: 1,
     title: "River Monitoring",
-    description: "Field team collecting baseline river water quality samples.",
     type: "photo",
     src: "https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 2,
     title: "Air Quality Check",
-    description:
-      "Real-time particulate monitoring at a high-traffic urban zone.",
     type: "photo",
     src: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 3,
     title: "Environmental Awareness",
-    description: "Community outreach session on cleaner and safer practices.",
     type: "video",
     src: "https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 4,
     title: "Water Testing Lab",
-    description: "Laboratory verification of sampled water quality parameters.",
     type: "photo",
     src: "https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 5,
     title: "Inspection Team",
-    description: "On-site compliance inspection of industrial control systems.",
     type: "photo",
     src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: 6,
     title: "Community Meeting",
-    description: "Stakeholder meeting to review local environmental concerns.",
     type: "video",
     src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80",
   },
@@ -173,37 +96,7 @@ const feeCalculatorData = {
   },
 };
 
-const investmentOptions = [
-  { label: "2 to 5 lacs", value: 5 },
-  { label: "6 to 10 lacs", value: 10 },
-  { label: "10 to 15 lacs", value: 15 },
-  { label: "16 to 20 lacs", value: 20 },
-];
-
 const tabbedContent = {
-  whatsNew: [
-    {
-      id: 1,
-      title: "Online Consent Dashboard Upgrade Released",
-      date: "01 Mar 2024",
-      description:
-        "Improved tracking for application status, compliance timelines, and document updates.",
-    },
-    {
-      id: 2,
-      title: "Single-Window Helpdesk Support Added",
-      date: "28 Feb 2024",
-      description:
-        "Applicants can now raise and monitor support requests directly from their portal account.",
-    },
-    {
-      id: 3,
-      title: "Revised Format for Quarterly Compliance Reports",
-      date: "26 Feb 2024",
-      description:
-        "A simplified reporting format is now available for industries under standard monitoring categories.",
-    },
-  ],
   news: [
     {
       id: 1,
@@ -310,44 +203,18 @@ const servicesData = [
   },
 ];
 
-const departmentLeadership = [
-  {
-    name: "Prime Minister",
-    position: "Government of India",
-    department: "National Leadership",
-    photo: "/person/person1.jpg",
-  },
-  {
-    name: "Administrator of the U.T.",
-    position: "Dadra & Nagar Haveli and Daman & Diu",
-    department: "Union Territory Administration",
-    photo: "/person/person2.jpg",
-  },
-  {
-    name: "Chairman",
-    position: "Pollution Control Committee",
-    department: "Department Leadership",
-  },
-  {
-    name: "Member Secretary",
-    position: "Pollution Control Committee",
-    department: "Department Leadership",
-  },
-];
-
 export default function Home() {
-  const galleryCarouselRef = useRef<CarouselRef>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [consentType, setConsentType] = useState<"cte" | "cca">("cte");
   const [category, setCategory] = useState<"industries" | "hotels">(
     "industries",
   );
-  const [investment, setInvestment] = useState<string>("");
+  const [investment, setInvestment] = useState("");
   const [years, setYears] = useState(1);
-  const [activeTab, setActiveTab] = useState<
-    "whatsNew" | "news" | "notices" | "tenders"
-  >("whatsNew");
+  const [activeTab, setActiveTab] = useState<"news" | "notices" | "tenders">(
+    "news",
+  );
 
   const calculateFee = (): number => {
     if (!investment || isNaN(Number(investment))) return 0;
@@ -389,10 +256,11 @@ export default function Home() {
 
             <div className="flex-1 text-center">
               <h1 className="text-balance text-sm md:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900">
-                Pollution Control Committee
+                Online Consent Management & Monitoring System
               </h1>
               <p className="hidden sm:block mt-1 text-xs md:text-sm text-slate-600">
-                U.T. Administration of Dadra & Nagar Haveli and Daman & Diu.
+                Ministry of Environment, Forest and Climate Change, Government
+                of India
               </p>
             </div>
 
@@ -441,35 +309,12 @@ export default function Home() {
             <ul className="hidden md:flex items-center gap-x-5 gap-y-2 text-xs lg:text-sm font-medium flex-wrap justify-center flex-1">
               {navItems.map((item) => (
                 <li key={item}>
-                  {navDropdownMenus[item] ? (
-                    <Dropdown
-                      menu={{ items: navDropdownMenus[item] }}
-                      trigger={["hover"]}
-                      placement="bottomLeft"
-                    >
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-green-400"
-                      >
-                        {item}
-                        <span className="text-[10px]">▾</span>
-                      </button>
-                    </Dropdown>
-                  ) : item === "Contact Us" ? (
-                    <Link
-                      href="/demo2/contact-us"
-                      className="transition-colors duration-200 hover:text-green-400"
-                    >
-                      {item}
-                    </Link>
-                  ) : (
-                    <a
-                      href="#"
-                      className="transition-colors duration-200 hover:text-green-400"
-                    >
-                      {item}
-                    </a>
-                  )}
+                  <a
+                    href="#"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -500,42 +345,12 @@ export default function Home() {
               <ul className="flex flex-col gap-3 text-sm font-medium">
                 {navItems.map((item) => (
                   <li key={item}>
-                    {navDropdownMenus[item] ? (
-                      <details className="px-2">
-                        <summary className="cursor-pointer list-none transition-colors duration-200 hover:text-green-400">
-                          {item}
-                        </summary>
-                        <ul className="mt-2 ml-3 space-y-2 border-l border-slate-700 pl-3 text-xs text-slate-300">
-                          {navDropdownMenus[item]?.map((menuItem, index) => {
-                            if (!menuItem || !("label" in menuItem)) {
-                              return null;
-                            }
-
-                            return (
-                              <li
-                                key={String(menuItem.key ?? `${item}-${index}`)}
-                              >
-                                {menuItem.label}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </details>
-                    ) : item === "Contact Us" ? (
-                      <Link
-                        href="/demo2/contact-us"
-                        className="block px-2 transition-colors duration-200 hover:text-green-400"
-                      >
-                        {item}
-                      </Link>
-                    ) : (
-                      <a
-                        href="#"
-                        className="block px-2 transition-colors duration-200 hover:text-green-400"
-                      >
-                        {item}
-                      </a>
-                    )}
+                    <a
+                      href="#"
+                      className="block px-2 transition-colors duration-200 hover:text-green-400"
+                    >
+                      {item}
+                    </a>
                   </li>
                 ))}
                 <li className="border-t border-slate-700 pt-3 mt-2">
@@ -594,7 +409,7 @@ export default function Home() {
       <section className="border-y border-slate-300 bg-linear-to-r from-green-50 to-emerald-50 py-3">
         <div className="overflow-hidden">
           <motion.div
-            animate={{ x: ["100%", "-100%"] }}
+            animate={{ x: ["-100%", "100%"] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
             className="whitespace-nowrap text-sm font-medium text-green-800"
           >
@@ -607,452 +422,531 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="official-updates" className="bg-slate-50">
+      <section className="bg-white">
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <div className="flex items-center gap-3">
-                <div className="h-1 w-1 rounded-full bg-green-600"></div>
-                <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
-                  Official Updates
-                </h2>
-              </div>
-              <p className="mt-1 text-sm text-slate-600">
-                What&apos;s New, Circulars, Public Notices, and Tender
-                Announcements
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2 border-b border-slate-300">
-                {[
-                  { id: "whatsNew", label: "✨ What's New" },
-                  { id: "news", label: "📰 Circulars" },
-                  { id: "notices", label: "📋 Public Notices" },
-                  { id: "tenders", label: "🏆 Tenders" },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() =>
-                      setActiveTab(
-                        tab.id as "whatsNew" | "news" | "notices" | "tenders",
-                      )
-                    }
-                    className={`relative px-4 py-3 text-sm font-medium transition-colors duration-200 ${
-                      activeTab === tab.id
-                        ? "text-green-700"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {tab.label}
-                    {activeTab === tab.id && (
-                      <motion.div
-                        layoutId="activeTab"
-                        className="absolute bottom-0 left-0 right-0 h-1 bg-green-600"
-                        transition={{
-                          type: "spring",
-                          stiffness: 500,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="mt-6 space-y-4"
-                >
-                  {(activeTab === "whatsNew"
-                    ? tabbedContent.whatsNew
-                    : activeTab === "news"
-                      ? tabbedContent.news
-                      : activeTab === "notices"
-                        ? tabbedContent.notices
-                        : tabbedContent.tenders
-                  ).map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-green-400 hover:shadow-md sm:flex-row sm:items-start sm:justify-between"
-                    >
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-lg font-semibold text-slate-900">
-                            {item.title}
-                          </h3>
-                          <div className="flex gap-2">
-                            {activeTab === "news" && (
-                              <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-                                {
-                                  (item as (typeof tabbedContent.news)[0])
-                                    .category
-                                }
-                              </span>
-                            )}
-                            {activeTab === "notices" && (
-                              <span
-                                className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                                  (item as (typeof tabbedContent.notices)[0])
-                                    .status === "Active"
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-slate-100 text-slate-700"
-                                }`}
-                              >
-                                {
-                                  (item as (typeof tabbedContent.notices)[0])
-                                    .status
-                                }
-                              </span>
-                            )}
-                            {activeTab === "tenders" && (
-                              <span
-                                className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                                  (item as (typeof tabbedContent.tenders)[0])
-                                    .status === "Closing Soon"
-                                    ? "bg-amber-100 text-amber-700"
-                                    : "bg-green-100 text-green-700"
-                                }`}
-                              >
-                                {
-                                  (item as (typeof tabbedContent.tenders)[0])
-                                    .status
-                                }
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <p className="mt-2 text-slate-600">
-                          {item.description}
-                        </p>
-                      </div>
-                      <div className="flex flex-col gap-2 sm:text-right">
-                        {activeTab === "tenders" && (
-                          <>
-                            <p className="text-xs text-slate-600">
-                              <span className="font-semibold">Posted:</span>{" "}
-                              {item.date}
-                            </p>
-                            <p className="text-xs text-slate-600">
-                              <span className="font-semibold">Deadline:</span>{" "}
-                              {
-                                (item as (typeof tabbedContent.tenders)[0])
-                                  .deadline
-                              }
-                            </p>
-                          </>
-                        )}
-                        {activeTab !== "tenders" && (
-                          <p className="text-xs text-slate-600">
-                            <span className="font-semibold">Date:</span>{" "}
-                            {item.date}
-                          </p>
-                        )}
-                        <a
-                          href="#"
-                          className="text-sm font-medium text-green-600 transition-colors hover:text-green-700"
-                        >
-                          View Details →
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <aside className="rounded-lg border border-slate-200 bg-white p-5">
-              <h3 className="text-lg font-semibold text-slate-900">
-                Department Leadership
-              </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Key officials and department heads
-              </p>
-
-              <div className="mt-5 space-y-4">
-                {departmentLeadership.map((person, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-3 rounded-md border border-slate-200 p-3"
-                  >
-                    {person.photo ? (
-                      <div className="relative h-12 w-12 overflow-hidden rounded-full ring-1 ring-slate-300">
-                        <Image
-                          src={person.photo}
-                          alt={person.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600 ring-1 ring-slate-300">
-                        {person.name
-                          .split(" ")
-                          .map((part) => part[0])
-                          .join("")
-                          .slice(0, 2)
-                          .toUpperCase()}
-                      </div>
-                    )}
-                    <div>
-                      <p className="text-sm font-semibold text-slate-900">
-                        {person.name}
-                      </p>
-                      <p className="text-xs font-medium text-green-700">
-                        {person.position}
-                      </p>
-                      <p className="text-xs text-slate-600">
-                        {person.department}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden py-10 md:py-14">
-        <Image
-          src="/warli.jpg"
-          alt="Warli art background"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-white/85" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-4 md:px-6">
           <div className="flex items-center gap-3">
             <div className="h-1 w-1 rounded-full bg-green-600"></div>
             <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
-              About the Committee
+              News & Press Releases
             </h2>
           </div>
-          <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-700 md:text-base">
-            Pollution Control Committee, U.T. Administration of Dadra & Nagar
-            Haveli and Daman & Diu, works to protect air, water, and land
-            quality through scientific monitoring, regulatory compliance, and
-            citizen-focused environmental governance.
+          <p className="mt-1 text-sm text-slate-600">
+            Latest updates and announcements from Pollution Control Committee
           </p>
-        </div>
-      </section>
 
-      <section id="fee-calculator" className="bg-white">
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="h-1 w-1 rounded-full bg-green-600"></div>
-                <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
-                  Photo & Video Gallery
-                </h2>
-              </div>
-              <p className="mt-1 text-sm text-slate-600">
-                Visual documentation of pollution control initiatives and
-                environmental activities
-              </p>
-
-              <div className="mt-6 relative overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-                <Carousel ref={galleryCarouselRef} autoplay dots>
-                  {galleryImages.map((item) => (
-                    <div key={item.id}>
-                      <div className="group relative aspect-video w-full">
-                        <Image
-                          src={item.src}
-                          alt={item.title}
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent" />
-                        <div className="absolute bottom-3 left-3 right-3">
-                          <div className="flex items-end justify-between gap-2">
-                            <span className="text-sm font-semibold text-white text-balance">
-                              {item.title}
-                            </span>
-                            <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
-                              {item.type}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-xs text-white/90 line-clamp-1">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </Carousel>
-
-                <button
-                  type="button"
-                  onClick={() => galleryCarouselRef.current?.prev()}
-                  aria-label="Previous gallery item"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/45 px-3 py-2 text-white transition-colors hover:bg-black/60"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => galleryCarouselRef.current?.next()}
-                  aria-label="Next gallery item"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/45 px-3 py-2 text-white transition-colors hover:bg-black/60"
-                >
-                  →
-                </button>
-              </div>
-
-              <p className="mt-3 text-sm text-slate-600">
-                Browse recent photos and videos from monitoring, inspections,
-                and public outreach activities.
-              </p>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="h-1 w-1 rounded-full bg-green-600"></div>
-                <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
-                  CTE/CCA Application Fee Calculator
-                </h2>
-              </div>
-              <p className="mt-1 text-sm text-slate-600">
-                Calculate the consent application fee based on your requirements
-              </p>
-
-              <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-                <div className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-800 mb-3">
-                      Consent Type
-                    </label>
-                    <div className="grid grid-cols-2 gap-3">
-                      {feeCalculatorData.consentTypes.map((type) => (
-                        <button
-                          key={type.id}
-                          onClick={() =>
-                            setConsentType(type.id as "cte" | "cca")
-                          }
-                          className={`rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all duration-200 ${
-                            consentType === type.id
-                              ? "border-green-600 bg-green-50 text-green-700"
-                              : "border-slate-300 bg-white text-slate-700 hover:border-green-400"
-                          }`}
-                        >
-                          {type.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-800 mb-3">
-                      Category
-                    </label>
-                    <div className="grid grid-cols-2 gap-3">
-                      {feeCalculatorData.categories.map((cat) => (
-                        <button
-                          key={cat.id}
-                          onClick={() =>
-                            setCategory(cat.id as "industries" | "hotels")
-                          }
-                          className={`rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all duration-200 ${
-                            category === cat.id
-                              ? "border-green-600 bg-green-50 text-green-700"
-                              : "border-slate-300 bg-white text-slate-700 hover:border-green-400"
-                          }`}
-                        >
-                          {cat.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-800 mb-2">
-                      Capital Investment (in Lakhs)
-                    </label>
-                    <Select
-                      value={investment || undefined}
-                      onChange={(value) => setInvestment(String(value))}
-                      placeholder="Select investment range"
-                      options={investmentOptions}
-                      className="w-full"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="years"
-                      className="block text-sm font-semibold text-slate-800 mb-2"
-                    >
-                      Number of Years
-                    </label>
-                    <select
-                      id="years"
-                      value={years}
-                      onChange={(e) => setYears(Number(e.target.value))}
-                      className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
-                    >
-                      {[1, 2, 3, 4, 5].map((year) => (
-                        <option key={year} value={year}>
-                          {year} {year === 1 ? "Year" : "Years"}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "New Environmental Guidelines Released",
+                date: "23 Feb 2024",
+                excerpt:
+                  "Updated standards for industrial emission control and monitoring procedures.",
+              },
+              {
+                title: "Public Consultation on Air Quality Standards",
+                date: "20 Feb 2024",
+                excerpt:
+                  "Invitation for stakeholder feedback on proposed air quality improvement measures.",
+              },
+              {
+                title: "Water Body Restoration Project Launched",
+                date: "18 Feb 2024",
+                excerpt:
+                  "Initiative to restore and monitor water quality across critical pollution zones.",
+              },
+            ].map((item, index) => (
+              <article
+                key={index}
+                className="group flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-4 transition-all duration-200 hover:border-green-400 hover:shadow-md"
+              >
+                <span className="inline-block w-fit rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                  Press Release
+                </span>
+                <h3 className="mt-3 text-lg font-semibold text-slate-900 group-hover:text-green-700">
+                  {item.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm text-slate-600">
+                  {item.excerpt}
+                </p>
+                <div className="mt-4 flex items-center justify-between">
+                  <time className="text-xs text-slate-500">{item.date}</time>
+                  <a
+                    href="#"
+                    className="text-sm font-medium text-green-600 transition-colors hover:text-green-700"
+                  >
+                    Read More →
+                  </a>
                 </div>
-
-                <div className="flex flex-col items-center justify-center rounded-lg border-2 border-green-200 bg-linear-to-br from-green-50 to-emerald-50 p-8">
-                  <p className="text-xs text-slate-600 font-medium">
-                    Estimated Consent Fee
-                  </p>
-                  <p className="mt-3 text-3xl font-bold text-green-600">
-                    ₹ {calculateFee().toLocaleString()}
-                  </p>
-                  <p className="mt-3 text-center text-xs text-slate-600 max-w-xs">
-                    This is an estimated fee. Actual fee may vary based on
-                    additional factors and current regulations. Please contact
-                    the office for confirmation.
-                  </p>
-                  <button className="mt-6 rounded-lg bg-green-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-700">
-                    Proceed to Application
-                  </button>
-                </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="bg-slate-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
-          <div className="mt-5 overflow-hidden py-2">
-            <motion.div
-              className="flex w-max gap-4"
-              initial={{ x: "-50%" }}
-              animate={{ x: "0%" }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-            >
-              {[...supporterLogos, ...supporterLogos].map((logo, index) => (
-                <div
-                  key={`${logo.src}-${index}`}
-                  className="relative h-20 w-36"
-                >
+          <div className="flex items-center gap-3">
+            <div className="h-1 w-1 rounded-full bg-green-600"></div>
+            <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+              Department Leadership
+            </h2>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">
+            Meet the heads and key officials of Pollution Control Committee
+          </p>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                name: "Dr. Rajesh Kumar",
+                position: "Chief Executive Officer",
+                department: "Administration",
+                photo: "/person/person1.jpg",
+              },
+              {
+                name: "Ms. Priya Singh",
+                position: "Head of Environmental Monitoring",
+                department: "Monitoring & Compliance",
+                photo: "/person/person2.jpg",
+              },
+              {
+                name: "Sh. Amit Patel",
+                position: "Director, Air Quality Management",
+                department: "Air Quality",
+                photo: "/person/person3.jpg",
+              },
+              {
+                name: "Dr. Neha Sharma",
+                position: "Head of Water Resources",
+                department: "Water Quality",
+                photo: "/person/person4.png",
+              },
+            ].map((person, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center rounded-lg border border-slate-200 bg-white p-5 text-center transition-all duration-300 hover:border-green-400 hover:shadow-lg"
+              >
+                <div className="relative h-24 w-24 overflow-hidden rounded-full ring-1 ring-slate-300 shadow-md">
                   <Image
-                    src={logo.src}
-                    alt={logo.alt}
+                    src={person.photo}
+                    alt={person.name}
                     fill
                     className="object-cover"
                   />
                 </div>
-              ))}
-            </motion.div>
+                <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                  {person.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-green-700">
+                  {person.position}
+                </p>
+                <p className="mt-2 text-xs text-slate-600">
+                  {person.department}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
+      <section className="bg-slate-50">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
+          <div className="flex items-center gap-3">
+            <div className="h-1 w-1 rounded-full bg-green-600"></div>
+            <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+              Official Updates
+            </h2>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">
+            News, Public Notices, and Tender Announcements
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2 border-b border-slate-300">
+            {[
+              { id: "news", label: "📰 Circulars" },
+              { id: "notices", label: "📋 Public Notices" },
+              { id: "tenders", label: "🏆 Tenders" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() =>
+                  setActiveTab(tab.id as "news" | "notices" | "tenders")
+                }
+                className={`relative px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+                  activeTab === tab.id
+                    ? "text-green-700"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.div
+                    layoutId="activeTab"
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-green-600"
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="mt-6 space-y-4"
+            >
+              {(activeTab === "news"
+                ? tabbedContent.news
+                : activeTab === "notices"
+                  ? tabbedContent.notices
+                  : tabbedContent.tenders
+              ).map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-green-400 hover:shadow-md sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-lg font-semibold text-slate-900">
+                        {item.title}
+                      </h3>
+                      <div className="flex gap-2">
+                        {activeTab === "news" && (
+                          <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                            {(item as (typeof tabbedContent.news)[0]).category}
+                          </span>
+                        )}
+                        {activeTab === "notices" && (
+                          <span
+                            className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
+                              (item as (typeof tabbedContent.notices)[0])
+                                .status === "Active"
+                                ? "bg-green-100 text-green-700"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {(item as (typeof tabbedContent.notices)[0]).status}
+                          </span>
+                        )}
+                        {activeTab === "tenders" && (
+                          <span
+                            className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
+                              (item as (typeof tabbedContent.tenders)[0])
+                                .status === "Closing Soon"
+                                ? "bg-amber-100 text-amber-700"
+                                : "bg-green-100 text-green-700"
+                            }`}
+                          >
+                            {(item as (typeof tabbedContent.tenders)[0]).status}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <p className="mt-2 text-slate-600">{item.description}</p>
+                  </div>
+                  <div className="flex flex-col gap-2 sm:text-right">
+                    {activeTab === "tenders" && (
+                      <>
+                        <p className="text-xs text-slate-600">
+                          <span className="font-semibold">Posted:</span>{" "}
+                          {item.date}
+                        </p>
+                        <p className="text-xs text-slate-600">
+                          <span className="font-semibold">Deadline:</span>{" "}
+                          {(item as (typeof tabbedContent.tenders)[0]).deadline}
+                        </p>
+                      </>
+                    )}
+                    {activeTab !== "tenders" && (
+                      <p className="text-xs text-slate-600">
+                        <span className="font-semibold">Date:</span> {item.date}
+                      </p>
+                    )}
+                    <a
+                      href="#"
+                      className="text-sm font-medium text-green-600 transition-colors hover:text-green-700"
+                    >
+                      View Details →
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
+          <div className="flex items-center gap-3">
+            <div className="h-1 w-1 rounded-full bg-green-600"></div>
+            <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+              Photo & Video Gallery
+            </h2>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">
+            Visual documentation of pollution control initiatives and
+            environmental activities
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryImages.map((item) => (
+              <div
+                key={item.id}
+                className="group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-100 aspect-video cursor-pointer transition-all duration-300 hover:border-green-400 hover:shadow-lg"
+              >
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                  <span className="text-sm font-semibold text-white text-balance">
+                    {item.title}
+                  </span>
+                  <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
+                    {item.type}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:px-6">
+          <div className="flex items-center gap-3">
+            <div className="h-1 w-1 rounded-full bg-green-600"></div>
+            <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+              CTE/CCA Application Fee Calculator
+            </h2>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">
+            Calculate the consent application fee based on your requirements
+          </p>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            <div className="space-y-6">
+              <div>
+                <label className="block text-sm font-semibold text-slate-800 mb-3">
+                  Consent Type
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  {feeCalculatorData.consentTypes.map((type) => (
+                    <button
+                      key={type.id}
+                      onClick={() => setConsentType(type.id as "cte" | "cca")}
+                      className={`rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                        consentType === type.id
+                          ? "border-green-600 bg-green-50 text-green-700"
+                          : "border-slate-300 bg-white text-slate-700 hover:border-green-400"
+                      }`}
+                    >
+                      {type.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-800 mb-3">
+                  Category
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  {feeCalculatorData.categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() =>
+                        setCategory(cat.id as "industries" | "hotels")
+                      }
+                      className={`rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                        category === cat.id
+                          ? "border-green-600 bg-green-50 text-green-700"
+                          : "border-slate-300 bg-white text-slate-700 hover:border-green-400"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="investment"
+                  className="block text-sm font-semibold text-slate-800 mb-2"
+                >
+                  Capital Investment (in Lakhs)
+                </label>
+                <input
+                  id="investment"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value={investment}
+                  onChange={(e) => setInvestment(e.target.value)}
+                  placeholder="Enter investment amount"
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-500 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="years"
+                  className="block text-sm font-semibold text-slate-800 mb-2"
+                >
+                  Number of Years
+                </label>
+                <select
+                  id="years"
+                  value={years}
+                  onChange={(e) => setYears(Number(e.target.value))}
+                  className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 focus:border-green-500 focus:outline-none focus:ring-1 focus:ring-green-500"
+                >
+                  {[1, 2, 3, 4, 5].map((year) => (
+                    <option key={year} value={year}>
+                      {year} {year === 1 ? "Year" : "Years"}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-green-200 bg-linear-to-br from-green-50 to-emerald-50 p-8">
+              <p className="text-sm text-slate-600 font-medium">
+                Estimated Consent Fee
+              </p>
+              <p className="mt-3 text-5xl font-bold text-green-600">
+                ₹ {calculateFee().toLocaleString()}
+              </p>
+              <p className="mt-3 text-center text-xs text-slate-600 max-w-xs">
+                This is an estimated fee. Actual fee may vary based on
+                additional factors and current regulations. Please contact the
+                office for confirmation.
+              </p>
+              <button className="mt-6 rounded-lg bg-green-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-700">
+                Proceed to Application
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="py-12 bg-slate-50 border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+            Our Services
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {servicesData.map((service, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -5 }}
+                className="rounded-lg bg-white p-6 border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md transition-all"
+              >
+                <div className="text-3xl mb-3">{service.icon}</div>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-slate-600">{service.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* Success Stories */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+            Success Stories
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            <article className="rounded-lg bg-slate-50 p-6 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                Industry Goes Green
+              </h3>
+              <p className="text-sm text-slate-600 mb-4">
+                XYZ Manufacturing reduced emissions by 45% through our
+                compliance program.
+              </p>
+              <span
+                className="text-sm font-semibold"
+                style={{ color: accentColor }}
+              >
+                Read Story →
+              </span>
+            </article>
+            <article className="rounded-lg bg-slate-50 p-6 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                River Restoration
+              </h3>
+              <p className="text-sm text-slate-600 mb-4">
+                Community cleanup initiative restores water quality in 3 months.
+              </p>
+              <span
+                className="text-sm font-semibold"
+                style={{ color: accentColor }}
+              >
+                Read Story →
+              </span>
+            </article>
+            <article className="rounded-lg bg-slate-50 p-6 border border-slate-200">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">
+                Air Quality Improvement
+              </h3>
+              <p className="text-sm text-slate-600 mb-4">
+                New regulations lead to 30% improvement in AQI scores this year.
+              </p>
+              <span
+                className="text-sm font-semibold"
+                style={{ color: accentColor }}
+              >
+                Read Story →
+              </span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Report Pollution */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+            Report Pollution Complaint
+          </h2>
+          <div className="grid gap-6 md:grid-cols-4 mb-8">
+            {complaintCategories.map((category, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -5 }}
+                className="rounded-lg bg-slate-50 p-6 border border-slate-200 text-center hover:shadow-lg transition-shadow cursor-pointer"
+              >
+                <div className="text-4xl mb-3">{category.icon}</div>
+                <h3 className="font-semibold text-slate-900 mb-2">
+                  {category.name}
+                </h3>
+                <p className="text-sm text-slate-600">
+                  {category.count} reports
+                </p>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center">
+            <button
+              className="rounded-lg px-8 py-3 font-semibold text-white hover:opacity-90"
+              style={{ backgroundColor: accentColor }}
+            >
+              Register a New Complaint
+            </button>
+          </div>
+        </div>
+      </section>
       <footer className="mt-8 border-t border-slate-700 bg-slate-900 text-slate-200">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 md:grid-cols-2 md:px-6">
           <div className="flex items-start gap-4">
@@ -1082,27 +976,11 @@ export default function Home() {
               Important Links
             </h2>
             <ul className="mt-3 grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-              {FooterItems.map((item) => (
+              {navItems.map((item) => (
                 <li key={`footer-${item}`}>
-                  {item === "Complaints" ? (
-                    <Link
-                      href="/demo2/complaints"
-                      className="transition-colors hover:text-white"
-                    >
-                      {item}
-                    </Link>
-                  ) : item === "Contact Us" ? (
-                    <Link
-                      href="/demo2/contact-us"
-                      className="transition-colors hover:text-white"
-                    >
-                      {item}
-                    </Link>
-                  ) : (
-                    <a href="#" className="transition-colors hover:text-white">
-                      {item}
-                    </a>
-                  )}
+                  <a href="#" className="transition-colors hover:text-white">
+                    {item}
+                  </a>
                 </li>
               ))}
             </ul>

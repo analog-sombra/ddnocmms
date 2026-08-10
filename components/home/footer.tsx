@@ -5,11 +5,10 @@ import Link from "next/link";
 const Footer = () => {
   const FooterItems = [
     "Home",
-    "About Us",
     "Acts and Rules",
-    "Information",
+    "Forms & Notifications",
     "E-Governance",
-    "E-Citizen",
+    "E-Seva",
     "Contact Us",
     "Complaints",
   ];
@@ -43,22 +42,58 @@ const Footer = () => {
           <ul className="mt-3 grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
             {FooterItems.map((item) => (
               <li key={`footer-${item}`}>
-                {item === "Complaints" ? (
+                {item === "Home" ? (
                   <Link
-                    href="/demo2/complaints"
-                    className="transition-colors hover:text-white"
+                    href="/"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </Link>
+                ) : item === "Acts and Rules" ? (
+                  <Link
+                    href="/acts-rules"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </Link>
+                ) : item === "Forms & Notifications" ? (
+                  <Link
+                    href="/forms-notifications"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </Link>
+                ) : item === "E-Governance" ? (
+                  <Link
+                    href="/e-governance"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </Link>
+                ) : item === "E-Seva" ? (
+                  <Link
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSdkD381tzXctV1ndnUnF1ALtBTNrTKiawtY3S71lYrFwcYp2A/viewform?pli=1"
+                    target="_blank"
+                    className="transition-colors duration-200 hover:text-green-400"
                   >
                     {item}
                   </Link>
                 ) : item === "Contact Us" ? (
                   <Link
-                    href="/demo2/contact-us"
-                    className="transition-colors hover:text-white"
+                    href="/contact-us"
+                    className="transition-colors duration-200 hover:text-green-400"
+                  >
+                    {item}
+                  </Link>
+                ) : item === "Complaints" ? (
+                  <Link
+                    href="/complaints"
+                    className="transition-colors duration-200 hover:text-green-400"
                   >
                     {item}
                   </Link>
                 ) : (
-                  <a href="#" className="transition-colors hover:text-white">
+                  <a href="#" className="transition-colors duration-200 hover:text-green-400">
                     {item}
                   </a>
                 )}

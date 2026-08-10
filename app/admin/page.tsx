@@ -1,12 +1,13 @@
 "use client";
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
+import { Input } from "antd";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Resolver } from "react-hook-form";
-import { useForm } from "react-hook-form";
-import InputFilds from "@/conponents/forms/inputfilds";
+import { useForm, FormProvider, Controller } from "react-hook-form";
+import { TaxtInput } from "@/components/forms/inputfields/textinput";
 import { getAdminSessionAction } from "@/actions/admin-dashboard";
 import {
   otpLoginSchema,
@@ -179,83 +180,98 @@ export default function AdminPage() {
           </div>
 
           {loginMethod === "password" ? (
-            <form
-              className="mt-6 space-y-4"
-              onSubmit={passwordForm.handleSubmit(onPasswordSubmit)}
-            >
-              <InputFilds<PasswordLoginFormValues>
-                name="mobileNumber"
-                label="Mobile Number"
-                type="tel"
-                maxLength={10}
-                placeholder="Enter 10-digit mobile number"
-                autoComplete="tel"
-                register={passwordForm.register}
-                error={passwordForm.formState.errors.mobileNumber?.message}
-              />
-
-              <InputFilds<PasswordLoginFormValues>
-                name="password"
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                register={passwordForm.register}
-                error={passwordForm.formState.errors.password?.message}
-                rightElement={
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((previous) => !previous)}
-                    className="rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  >
-                    {showPassword ? "Hide" : "Show"}
-                  </button>
-                }
-              />
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+            <FormProvider {...passwordForm}>
+              <form
+                className="mt-6 space-y-5"
+                onSubmit={passwordForm.handleSubmit(onPasswordSubmit)}
               >
-                {isSubmitting ? "Logging in..." : "Login with Password"}
-              </button>
-            </form>
+                <TaxtInput<PasswordLoginFormValues>
+                  name="mobileNumber"
+                  title="Mobile Number"
+                  placeholder="Enter 10-digit mobile number"
+                  required
+                  maxlength={10}
+                  onlynumber
+                />
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Password
+                    <span className="text-rose-500">*</span>
+                  </label>
+                  <Controller
+                    control={passwordForm.control}
+                    name="password"
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <div className="relative">
+                          <Input
+                            type={showPassword ? "text" : "password"}
+                            status={error ? "error" : undefined}
+                            className="w-full"
+                            value={field.value}
+                            onChange={field.onChange}
+                            placeholder="Enter your password"
+                            size="large"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          >
+                            {showPassword ? "Hide" : "Show"}
+                          </button>
+                        </div>
+                        {error && (
+                          <p className="text-xs text-red-500">{error.message?.toString()}</p>
+                        )}
+                      </>
+                    )}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+                >
+                  {isSubmitting ? "Logging in..." : "Login with Password"}
+                </button>
+              </form>
+            </FormProvider>
           ) : (
-            <form
-              className="mt-6 space-y-4"
-              onSubmit={otpForm.handleSubmit(onOtpSubmit)}
-            >
-              <InputFilds<OtpLoginFormValues>
-                name="mobileNumber"
-                label="Mobile Number"
-                type="tel"
-                maxLength={10}
-                placeholder="Enter 10-digit mobile number"
-                autoComplete="tel"
-                register={otpForm.register}
-                error={otpForm.formState.errors.mobileNumber?.message}
-              />
-
-              <InputFilds<OtpLoginFormValues>
-                name="otp"
-                label="OTP"
-                type="text"
-                maxLength={6}
-                placeholder="Enter OTP"
-                autoComplete="one-time-code"
-                register={otpForm.register}
-                error={otpForm.formState.errors.otp?.message}
-              />
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+            <FormProvider {...otpForm}>
+              <form
+                className="mt-6 space-y-5"
+                onSubmit={otpForm.handleSubmit(onOtpSubmit)}
               >
-                {isSubmitting ? "Verifying..." : "Login with OTP"}
-              </button>
-            </form>
+                <TaxtInput<OtpLoginFormValues>
+                  name="mobileNumber"
+                  title="Mobile Number"
+                  placeholder="Enter 10-digit mobile number"
+                  required
+                  maxlength={10}
+                  onlynumber
+                />
+
+                <TaxtInput<OtpLoginFormValues>
+                  name="otp"
+                  title="OTP"
+                  placeholder="Enter 6-digit OTP"
+                  required
+                  maxlength={6}
+                  onlynumber
+                />
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+                >
+                  {isSubmitting ? "Verifying..." : "Login with OTP"}
+                </button>
+              </form>
+            </FormProvider>
           )}
 
           {responseError ? (

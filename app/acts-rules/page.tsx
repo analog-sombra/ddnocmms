@@ -1,26 +1,74 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "@/components/home/footer";
 import Header from "@/components/home/header";
 import NavBar from "@/components/home/nav";
+import { getActsFormsByCategoryAction } from "@/actions/acts-forms";
 
 const sidebarItems = [
-  { id: "acts-epa", label: "EPA" },
-  { id: "acts-water", label: "Water" },
-  { id: "acts-air", label: "Air" },
+  { id: "acts-epa", label: "EPA", category: "EPA" as const },
+  { id: "acts-water", label: "Water", category: "WATER" as const },
+  { id: "acts-air", label: "Air", category: "AIR" as const },
   {
     id: "acts-other",
     label: "All other rules",
+    category: "OTHER" as const,
   },
 ] as const;
 
 type SectionId = (typeof sidebarItems)[number]["id"];
 
+interface ActsForm {
+  id: number;
+  category: string;
+  title: string;
+  description: string;
+  name: string;
+  file: string;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export default function FormsAndNotificationsPage() {
-  const [activeSection, setActiveSection] =
-    useState<SectionId>("acts-epa");
+  const [activeSection, setActiveSection] = useState<SectionId>("acts-epa");
+  const [actsFormsData, setActsFormsData] = useState<Record<string, ActsForm[]>>({
+    EPA: [],
+    WATER: [],
+    AIR: [],
+    OTHER: [],
+  });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadActsForms = async () => {
+      try {
+        setLoading(true);
+        const categories: Array<"EPA" | "WATER" | "AIR" | "OTHER"> = ["EPA", "WATER", "AIR", "OTHER"];
+        
+        const results = await Promise.all(
+          categories.map((cat) => getActsFormsByCategoryAction(cat))
+        );
+
+        const data: Record<string, ActsForm[]> = {
+          EPA: results[0],
+          WATER: results[1],
+          AIR: results[2],
+          OTHER: results[3],
+        };
+
+        setActsFormsData(data);
+      } catch (error) {
+        console.error("Error loading acts forms:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void loadActsForms();
+  }, []);
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-900">
@@ -32,7 +80,7 @@ export default function FormsAndNotificationsPage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 md:text-3xl">
-                Forms & Notifications
+                Acts and Rules
               </h1>
               <p className="mt-1 text-sm text-slate-600">
                 Access the latest guidelines, notifications, checklists, and
@@ -78,131 +126,49 @@ export default function FormsAndNotificationsPage() {
         </aside>
 
         <div className="space-y-5">
-          {activeSection === "acts-epa" ? (
-            <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3">
-                <h3 className="text-xl font-semibold text-slate-900 md:text-2xl">
-                  New Guidelines
-                </h3>
-                <p className="text-xs font-medium tracking-wide text-slate-500">
-                  Updated: 08 Apr 2025
-                </p>
-              </div>
+          <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3">
+              <h3 className="text-xl font-semibold text-slate-900 md:text-2xl">
+                {sidebarItems.find((item) => item.id === activeSection)?.label}
+              </h3>
+            </div>
 
-              <div className="space-y-7 border-l-4 border-sky-500 px-5 py-5 md:px-6 md:py-6">
-                <p className="text-sm leading-7 text-slate-700 md:text-base">
-                  The <strong>Air (Prevention and Control of Pollution)</strong>{" "}
-                  Act was enacted in 1981 and amended in 1987 to provide for the
-                  prevention, control and abatement of air pollution in India.
+            <div className="px-4 py-4 md:px-5 md:py-5">
+              {loading ? (
+                <p className="text-center text-sm text-slate-500">Loading...</p>
+              ) : actsFormsData[sidebarItems.find((item) => item.id === activeSection)?.category as keyof typeof actsFormsData]?.length === 0 ? (
+                <p className="text-center text-sm text-slate-500">
+                  No items found in this category.
                 </p>
+              ) : (
+                <div className="space-y-3">
+                  {actsFormsData[sidebarItems.find((item) => item.id === activeSection)?.category as keyof typeof actsFormsData]?.map((form) => (
+                    <div
+                      key={form.id}
+                      className="border-l-4 border-sky-500 pb-3 pl-3"
+                    >
+                      <h4 className="text-base font-semibold text-slate-900">
+                        {form.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-5 text-slate-700">
+                        {form.description}
+                      </p>
 
-                <div>
-                  <h4 className="text-lg font-semibold text-slate-900">
-                    Rules
-                  </h4>
-                  <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
-                    <li>
-                      <a
-                        href="https://cpcb.nic.in/uploads/Rules/Air_Pollution_Guidelines_2025.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-start gap-3 px-2 py-3 text-sm leading-6 text-slate-700 transition-colors hover:bg-green-50 hover:text-green-700 md:text-base"
-                      >
-                        <span className="mt-1 text-xs text-slate-400">▸</span>
-                        <span>
-                          <span className="mr-1 rounded bg-fuchsia-600 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white">
-                            NEW
-                          </span>
-                          GSR 84 (E), dated January 29, 2025 : Control of Air
-                          Pollution (Grant, Refusal or Cancellation of Consent)
-                          Guidelines, 2025
-                        </span>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://cpcb.nic.in/uploads/Rules/GSR_702E_2024.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-start gap-3 px-2 py-3 text-sm leading-6 text-slate-700 transition-colors hover:bg-green-50 hover:text-green-700 md:text-base"
-                      >
-                        <span className="mt-1 text-xs text-slate-400">▸</span>
-                        <span>
-                          <span className="mr-1 rounded bg-fuchsia-600 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white">
-                            NEW
-                          </span>
-                          GSR 702 (E), dated Nov 12, 2024 : Exemption of
-                          Industrial Plants from application of provision of the
-                          Section 21 of Air (Prevention &amp; Control of
-                          Pollution) Act, 1981
-                        </span>
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://cpcb.nic.in/uploads/Rules/Air_UT_Rules_1983.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-start gap-3 px-2 py-3 text-sm leading-6 text-slate-700 transition-colors hover:bg-green-50 hover:text-green-700 md:text-base"
-                      >
-                        <span className="mt-1 text-xs text-slate-400">▸</span>
-                        <span>
-                          G.S.R.6(E), [21/12/1983] - The Air (Prevention and
-                          Control of Pollution) (Union Territories) Rules, 1983
-                        </span>
-                      </a>
-                    </li>
-                  </ul>
+                      <div className="mt-2 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => window.open(form.file, "_blank")}
+                          className="text-xs font-medium text-blue-600 hover:underline cursor-pointer"
+                        >
+                          {form.name}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </section>
-          ) : null}
-
-          {activeSection === "acts-water" ? (
-            <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-200 bg-slate-50 px-5 py-3">
-                <h3 className="text-lg font-semibold text-slate-900">
-                  Acts Water
-                </h3>
-              </div>
-              <div className="border-l-4 border-sky-500 px-5 py-4">
-                <p className="text-sm leading-7 text-slate-700">
-                  Official notices, circular updates, and policy notifications
-                  are published here with date-wise ordering.
-                </p>
-              </div>
-            </section>
-          ) : null}
-
-          {activeSection === "acts-air" ? (
-            <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-200 bg-slate-50 px-5 py-3">
-                <h3 className="text-lg font-semibold text-slate-900">
-                  Acts Air
-                </h3>
-              </div>
-              <div className="border-l-4 border-sky-500 px-5 py-4">
-                <p className="text-sm leading-7 text-slate-700">
-                  Use this area to verify required documents and submission
-                  steps before filing applications.
-                </p>
-              </div>
-            </section>
-          ) : null}
-
-          {activeSection === "acts-other" ? (
-            <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-200 bg-slate-50 px-5 py-3">
-                <h3 className="text-lg font-semibold text-slate-900">Acts Other</h3>
-              </div>
-              <div className="border-l-4 border-sky-500 px-5 py-4">
-                <p className="text-sm leading-7 text-slate-700">
-                  Downloadable forms and reporting formats for submissions are
-                  made available in this section.
-                </p>
-              </div>
-            </section>
-          ) : null}
+              )}
+            </div>
+          </section>
         </div>
       </section>
 

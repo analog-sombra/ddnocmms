@@ -166,7 +166,7 @@ const parseOfficialUpdatePayload = (
 };
 
 export async function getOfficialUpdatesForPublicAction(): Promise<OfficialUpdatesByTab> {
-  const rows = await prisma.officialUpdate.findMany({
+  const rows = await prisma.official_update.findMany({
     where: { isActive: true },
     orderBy: [{ eventDate: "desc" }, { createdAt: "desc" }],
     take: 100,
@@ -195,7 +195,7 @@ export async function getOfficialUpdatesForAdminAction(): Promise<OfficialUpdate
     return [];
   }
 
-  const rows = await prisma.officialUpdate.findMany({
+  const rows = await prisma.official_update.findMany({
     orderBy: [{ createdAt: "desc" }],
     take: 200,
   });
@@ -217,7 +217,7 @@ export async function createOfficialUpdateAction(
     return { success: false, error: parsed.error };
   }
 
-  await prisma.officialUpdate.create({
+  await prisma.official_update.create({
     data: parsed.data,
   });
 
@@ -243,13 +243,13 @@ export async function updateOfficialUpdateAction(
     return { success: false, error: parsed.error };
   }
 
-  const existing = await prisma.officialUpdate.findUnique({ where: { id } });
+  const existing = await prisma.official_update.findUnique({ where: { id } });
 
   if (!existing) {
     return { success: false, error: "Official update not found." };
   }
 
-  await prisma.officialUpdate.update({
+  await prisma.official_update.update({
     where: { id },
     data: parsed.data,
   });
@@ -267,7 +267,7 @@ export async function deleteOfficialUpdateAction(id: number): Promise<ActionResu
     return { success: false, error: auth.error };
   }
 
-  await prisma.officialUpdate.delete({
+  await prisma.official_update.delete({
     where: { id },
   });
 
@@ -287,7 +287,7 @@ export async function toggleOfficialUpdateStatusAction(
     return { success: false, error: auth.error };
   }
 
-  await prisma.officialUpdate.update({
+  await prisma.official_update.update({
     where: { id },
     data: { isActive },
   });

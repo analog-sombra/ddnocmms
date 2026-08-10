@@ -32,6 +32,72 @@ enum OfficialUpdateStatus {
   CLOSING_SOON
 }
 
+enum FormsNotificationCategory {
+  NEWGUIDELINE
+  NOTIFICATIONS
+  CHECKLIST
+  FORMS
+}
+
+enum ActsFormsCategory {
+  EPA
+  WATER
+  AIR
+  OTHER
+}
+
+enum EGovernanceCategory {
+  ENVIRONMENT_PROTECTION
+  WATER_POLLUTION
+  AIR_POLLUTION
+  NOISE_POLLUTION
+  HAZARDOUS_WASTE
+  MUNICIPAL_SOLID_WASTE
+  BIOMEDICAL_WASTE
+  PLASTIC_WASTE
+  E_WASTE
+  CONSTRUCTION_DEMOLITION_WASTE
+}
+
+enum PhotoVideoType {
+  PHOTO
+  VIDEO
+}
+
+enum ConsentType {
+  CTE
+  CCA
+}
+
+enum ConsentCategory {
+  INDUSTRIES
+  HOTELS
+}
+
+model banner {
+  id         Int       @id @default(autoincrement())
+  imageUrl   String    @db.LongText
+  title      String    @db.MediumText
+  final_date DateTime?
+  order      Int       @default(0)
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model cte_cca_rate {
+  id            Int             @id @default(autoincrement())
+  consentType   ConsentType
+  category      ConsentCategory
+  baseAmount    Int
+  perLakhAmount Int
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@unique([consentType, category])
+}
+
 model user {
   id        Int      @id @default(autoincrement())
   email     String?
@@ -43,11 +109,11 @@ model user {
   createdAt DateTime @default(now())
 }
 
-model officialUpdate {
+model official_update {
   id          Int                    @id @default(autoincrement())
   category    OfficialUpdateCategory
-  title       String
-  description String
+  title       String                 @db.MediumText
+  description String                 @db.LongText
   status      OfficialUpdateStatus?
   linkUrl     String?
   eventDate   DateTime
@@ -55,4 +121,51 @@ model officialUpdate {
   isActive    Boolean                @default(true)
   createdAt   DateTime               @default(now())
   updatedAt   DateTime               @updatedAt
+}
+
+model forms_notification {
+  id          Int                       @id @default(autoincrement())
+  category    FormsNotificationCategory
+  title       String                    @db.MediumText
+  description String                    @db.LongText
+  name        String                    @db.MediumText
+  file        String
+  isActive    Boolean                   @default(true)
+  createdAt   DateTime                  @default(now())
+  updatedAt   DateTime                  @updatedAt
+}
+
+model acts_forms {
+  id          Int               @id @default(autoincrement())
+  category    ActsFormsCategory
+  title       String            @db.MediumText
+  description String            @db.LongText
+  name        String            @db.MediumText
+  file        String
+  isActive    Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model e_governance {
+  id          Int                 @id @default(autoincrement())
+  category    EGovernanceCategory
+  title       String              @db.MediumText
+  description String              @db.LongText
+  name        String              @db.MediumText
+  file        String
+  isActive    Boolean             @default(true)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model photo_video_gallery {
+  id          Int            @id @default(autoincrement())
+  title       String         @db.MediumText
+  description String         @db.LongText
+  type        PhotoVideoType
+  url         String         @db.LongText
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
 }

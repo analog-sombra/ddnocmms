@@ -14,14 +14,6 @@ const Header = () => {
                 className="object-cover"
               />
             </div>
-            <div className="hidden sm:block">
-              <p className="text-xs md:text-sm font-semibold text-slate-800">
-                Pollution Control Committee
-              </p>
-              <p className="text-xs text-slate-600">
-                Daman & Diu and Dadra & Nagar Haveli
-              </p>
-            </div>
           </div>
 
           <div className="flex-1 text-center">

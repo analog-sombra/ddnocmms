@@ -16,7 +16,6 @@ const nextConfig: NextConfig = {
         hostname: "localhost",
       },
     ],
-    
   },
 } satisfies NextConfig;
 

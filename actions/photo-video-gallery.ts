@@ -9,9 +9,7 @@ interface PhotoVideoGalleryData {
   url: string;
 }
 
-export async function uploadPhotoVideoAction(
-  data: PhotoVideoGalleryData
-) {
+export async function uploadPhotoVideoAction(data: PhotoVideoGalleryData) {
   try {
     const result = await db.photo_video_gallery.create({
       data: {
@@ -44,9 +42,8 @@ export async function getPhotoVideoGalleryAction() {
 
 export async function deletePhotoVideoAction(id: number) {
   try {
-    await db.photo_video_gallery.update({
+    await db.photo_video_gallery.delete({
       where: { id },
-      data: { isActive: false },
     });
     return { success: true };
   } catch (error) {
@@ -57,7 +54,7 @@ export async function deletePhotoVideoAction(id: number) {
 
 export async function updatePhotoVideoAction(
   id: number,
-  data: Partial<PhotoVideoGalleryData>
+  data: Partial<PhotoVideoGalleryData>,
 ) {
   try {
     const result = await db.photo_video_gallery.update({

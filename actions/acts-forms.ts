@@ -42,7 +42,7 @@ export async function getActsFormsForAdminAction(): Promise<
 }
 
 export async function getActsFormsByCategoryAction(
-  category: "EPA" | "WATER" | "AIR" | "OTHER"
+  category: "EPA" | "WATER" | "AIR" | "OTHER",
 ): Promise<
   Array<{
     id: number;
@@ -72,7 +72,7 @@ export async function getActsFormsByCategoryAction(
 }
 
 export async function createActsFormsAction(
-  input: ActsFormsInput
+  input: ActsFormsInput,
 ): Promise<ApiResponse> {
   try {
     await prisma.acts_forms.create({
@@ -101,7 +101,7 @@ export async function createActsFormsAction(
 
 export async function updateActsFormsAction(
   id: number,
-  input: Partial<ActsFormsInput>
+  input: Partial<ActsFormsInput>,
 ): Promise<ApiResponse> {
   try {
     await prisma.acts_forms.update({
@@ -149,12 +149,11 @@ export async function deleteActsFormsAction(id: number): Promise<ApiResponse> {
 
 export async function toggleActsFormsStatusAction(
   id: number,
-  isActive: boolean
+  isActive: boolean,
 ): Promise<ApiResponse> {
   try {
-    await prisma.acts_forms.update({
+    await prisma.acts_forms.delete({
       where: { id },
-      data: { isActive },
     });
 
     return {

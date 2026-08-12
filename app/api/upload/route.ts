@@ -2,7 +2,7 @@ import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import { NextRequest, NextResponse } from "next/server";
 
-const UPLOAD_DIR = join(process.cwd(), "public", "upload");
+const UPLOAD_DIR = join(process.cwd(), "upload");
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
 export async function POST(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     if (!file) {
       return NextResponse.json(
         { success: false, error: "No file provided" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: `File size exceeds 50 MB limit. File size: ${(file.size / (1024 * 1024)).toFixed(2)} MB`,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -46,21 +46,31 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(bytes);
     await writeFile(filepath, buffer);
 
+    // Return the static path that will be served by Next.js
+    const fileUrl = `/upload/${filename}`;
+
     return NextResponse.json(
       {
         success: true,
         data: {
-          filepath: `/upload/${filename}`,
+          filepath: fileUrl,
+          filename: filename,
+          url: fileUrl, // Add explicit URL field
         },
         message: "File uploaded successfully",
       },
-      { status: 200 }
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-cache, no-store, must-revalidate",
+        },
+      },
     );
   } catch (error) {
     console.error("Upload error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to upload file" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

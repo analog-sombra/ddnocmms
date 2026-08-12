@@ -8,10 +8,7 @@ export async function getBannersAction() {
     const banners = await db.banner.findMany({
       where: {
         isActive: true,
-        OR: [
-          { final_date: null },
-          { final_date: { gt: now } }
-        ]
+        OR: [{ final_date: null }, { final_date: { gt: now } }],
       },
       orderBy: { order: "asc" },
     });
@@ -65,7 +62,7 @@ export async function updateBannerAction(
     final_date?: Date;
     order?: number;
     isActive?: boolean;
-  }
+  },
 ) {
   try {
     const result = await db.banner.update({
@@ -81,9 +78,8 @@ export async function updateBannerAction(
 
 export async function deleteBannerAction(id: number) {
   try {
-    await db.banner.update({
+    await db.banner.delete({
       where: { id },
-      data: { isActive: false },
     });
     return { success: true };
   } catch (error) {

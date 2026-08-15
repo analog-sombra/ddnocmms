@@ -110,7 +110,13 @@ const NavBar = () => {
               href="/admin"
               className="hidden sm:block rounded-md border border-green-500 px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-green-400 transition-colors duration-200 hover:bg-green-500/10"
             >
-              Dept.Login
+              Admin Login
+            </a>
+            <a
+              href="https://ddnocmms.nic.in/"
+              className="hidden sm:block rounded-md border border-green-500 px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-green-400 transition-colors duration-200 hover:bg-green-500/10"
+            >
+              OCMMS
             </a>
           </div>
         </div>

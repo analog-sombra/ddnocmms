@@ -74,6 +74,12 @@ enum ConsentCategory {
   HOTELS
 }
 
+enum OfficeType {
+  HEAD_OFFICE
+  REGIONAL_OFFICE
+  LABORATORY
+}
+
 model banner {
   id         Int       @id @default(autoincrement())
   imageUrl   String    @db.LongText
@@ -168,4 +174,17 @@ model photo_video_gallery {
   isActive    Boolean        @default(true)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
+}
+
+model office_contact {
+  id           Int        @id @default(autoincrement())
+  type         OfficeType
+  address      String     @db.Text
+  phone        String
+  fax          String
+  chairmanEmail String
+  memberEmail   String
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 }

@@ -31,28 +31,24 @@ type OfficialUpdatesContent = Record<OfficialUpdatesTab, OfficialUpdateCard[]>;
 
 const supporterLogos = [
   {
-    src: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=500&q=80",
+    src: "/bslider/link3.jpeg",
     alt: "Supporter 1",
+    link: "https://india.gov.in",
   },
+  // {
+  //   src: "/bslider/link4.jpg",
+  //   alt: "Supporter 2",
+  //   link: "https://example.com/supporter1",
+  // },
   {
-    src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80",
+    src: "/bslider/link7.jpeg",
     alt: "Supporter 3",
+    link: "https://cpcb.gov.in/indexeng.php",
   },
   {
-    src: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=500&q=80",
+    src: "/bslider/link8.jpg",
     alt: "Supporter 4",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 5",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=500&q=80",
-    alt: "Supporter 6",
+    link: "https://moef.gov.in/",
   },
 ];
 
@@ -138,7 +134,9 @@ export default function Home() {
       src: "/slider/01.png",
     },
   ]);
-  const [feeCalculatorData, setFeeCalculatorData] = useState(defaultFeeCalculatorData);
+  const [feeCalculatorData, setFeeCalculatorData] = useState(
+    defaultFeeCalculatorData,
+  );
 
   const calculateFee = (): number => {
     if (!investment || isNaN(Number(investment))) return 0;
@@ -251,7 +249,7 @@ export default function Home() {
               description: item.description,
               type: item.type.toLowerCase(),
               src: item.url,
-            }))
+            })),
           );
         }
       } catch (error) {
@@ -268,9 +266,18 @@ export default function Home() {
         const rates = await getCteCcaRatesAction();
         if (rates && rates.length > 0) {
           // Transform database rates to calculator format
-          const ratesMap: Record<string, Record<string, { base: number; perLakh: number }>> = {
-            cte: { industries: { base: 5000, perLakh: 500 }, hotels: { base: 3000, perLakh: 300 } },
-            cca: { industries: { base: 8000, perLakh: 750 }, hotels: { base: 5000, perLakh: 450 } },
+          const ratesMap: Record<
+            string,
+            Record<string, { base: number; perLakh: number }>
+          > = {
+            cte: {
+              industries: { base: 5000, perLakh: 500 },
+              hotels: { base: 3000, perLakh: 300 },
+            },
+            cca: {
+              industries: { base: 8000, perLakh: 750 },
+              hotels: { base: 5000, perLakh: 450 },
+            },
           };
 
           rates.forEach((rate: any) => {
@@ -353,22 +360,22 @@ export default function Home() {
 
       <section className="border-y border-slate-300 bg-linear-to-r from-green-50 to-emerald-50 py-3">
         <div className="overflow-hidden">
-          <Link 
-          href="https://docs.google.com/forms/d/e/1FAIpQLSdkD381tzXctV1ndnUnF1ALtBTNrTKiawtY3S71lYrFwcYp2A/viewform?pli=1"
-          target="_blank"
-          rel="noopener noreferrer"
+          <Link
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdkD381tzXctV1ndnUnF1ALtBTNrTKiawtY3S71lYrFwcYp2A/viewform?pli=1"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-          <motion.div
-            animate={{ x: ["100%", "-100%"] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="whitespace-nowrap text-sm font-medium text-green-800"
-          >
-            📢 Important: All industrial units must renew their environmental
-            compliance certificates by March 31, 2024. • New online application
-            portal now open for BRAP registrations. • Public consultation on
-            updated emission standards: Feb 28, 2024. • Download updated
-            guidelines from FORMS & NOTIFICATIONS section.
-          </motion.div>
+            <motion.div
+              animate={{ x: ["100%", "-100%"] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="whitespace-nowrap text-sm font-medium text-green-800"
+            >
+              📢 Important: All industrial units must renew their environmental
+              compliance certificates by March 31, 2024. • New online
+              application portal now open for BRAP registrations. • Public
+              consultation on updated emission standards: Feb 28, 2024. •
+              Download updated guidelines from FORMS & NOTIFICATIONS section.
+            </motion.div>
           </Link>
         </div>
       </section>
@@ -399,11 +406,7 @@ export default function Home() {
                 ].map((tab) => (
                   <button
                     key={tab.id}
-                    onClick={() =>
-                      setActiveTab(
-                        tab.id as OfficialUpdatesTab,
-                      )
-                    }
+                    onClick={() => setActiveTab(tab.id as OfficialUpdatesTab)}
                     className={`relative px-4 py-3 text-sm font-medium transition-colors duration-200 ${
                       activeTab === tab.id
                         ? "text-green-700"
@@ -435,12 +438,13 @@ export default function Home() {
                   transition={{ duration: 0.3 }}
                   className="mt-6 space-y-4"
                 >
-                  {((activeTab === "whatsNew"
-                    ? officialUpdatesContent.whatsNew
-                    : activeTab === "circularsNotices"
-                      ? officialUpdatesContent.circularsNotices
-                        : officialUpdatesContent.tenders
-                  ) ?? []).map((item) => (
+                  {(
+                    (activeTab === "whatsNew"
+                      ? officialUpdatesContent.whatsNew
+                      : activeTab === "circularsNotices"
+                        ? officialUpdatesContent.circularsNotices
+                        : officialUpdatesContent.tenders) ?? []
+                  ).map((item) => (
                     <div
                       key={item.id}
                       className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-green-400 hover:shadow-md sm:flex-row sm:items-start sm:justify-between"
@@ -454,7 +458,8 @@ export default function Home() {
                             {activeTab === "circularsNotices" && (
                               <span
                                 className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                                  (item.category ?? "Circular") === "Public Notice"
+                                  (item.category ?? "Circular") ===
+                                  "Public Notice"
                                     ? "bg-amber-100 text-amber-700"
                                     : "bg-blue-100 text-blue-700"
                                 }`}
@@ -537,15 +542,15 @@ export default function Home() {
                         />
                       </div>
                     ) : ( */}
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600 ring-1 ring-slate-300">
-                        {person.name
-                          .split(" ")
-                          .map((part) => part[0])
-                          .join("")
-                          .slice(0, 2)
-                          .toUpperCase()}
-                      </div>
-                    
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600 ring-1 ring-slate-300">
+                      {person.name
+                        .split(" ")
+                        .map((part) => part[0])
+                        .join("")
+                        .slice(0, 2)
+                        .toUpperCase()}
+                    </div>
+
                     <div>
                       <p className="text-sm font-semibold text-slate-900">
                         {person.name}
@@ -793,19 +798,27 @@ export default function Home() {
               animate={{ x: "0%" }}
               transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
             >
-              {[...supporterLogos, ...supporterLogos].map((logo, index) => (
-                <div
-                  key={`${logo.src}-${index}`}
-                  className="relative h-20 w-36"
-                >
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
+              {[...supporterLogos, ...supporterLogos, ...supporterLogos].map(
+                (logo, index) => (
+                  <div
+                    key={`${logo.src}-${index}`}
+                    className="relative h-20 w-40"
+                  >
+                    <Link
+                      href={logo.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Image
+                        src={logo.src}
+                        alt={logo.alt}
+                        fill
+                        className="object-contain"
+                      />
+                    </Link>
+                  </div>
+                ),
+              )}
             </motion.div>
           </div>
         </div>

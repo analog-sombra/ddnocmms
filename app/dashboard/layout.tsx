@@ -24,6 +24,7 @@ export default function DashboardLayout({
     { href: "/dashboard/e-governance", label: "E-Governance" },
     { href: "/dashboard/photo-video-gallery", label: "Photo & Video Gallery" },
     { href: "/dashboard/cte-cca", label: "CTE/CCA Fee Calculator" },
+    { href: "/dashboard/contact", label: "Office Contacts" },
     { href: "/dashboard/quick_action", label: "Quick Actions" },
   ];
 
